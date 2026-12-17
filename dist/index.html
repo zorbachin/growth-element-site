@@ -18,7 +18,7 @@ button,a{font:inherit;cursor:pointer;color:inherit;text-decoration:none}
 button{background:none;border:0;padding:0;text-align:left}
 a:hover,button:hover{color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:5px}
-h1,h2,h3,p,blockquote{margin:0;font-weight:400}
+h1,h2,h3,p{margin:0;font-weight:400}
 h1,h2,h3{letter-spacing:-.066em;line-height:.97;text-wrap:balance}
 h1{font-size:clamp(4.2rem,min(8.45vw,14.1svh),10.4rem);margin:26px 0;line-height:.94;letter-spacing:-.075em}
 h2{font-size:clamp(3.2rem,5.35vw,7.3rem)}
@@ -36,8 +36,6 @@ main{overflow-anchor:none}
 header,nav,.logo,.pill,.row,footer,.line{display:flex;align-items:center;gap:clamp(18px,2.6vw,54px)}
 header,footer{padding:24px var(--pad);justify-content:space-between}
 header{position:absolute;top:0;left:0;right:0;z-index:2}
-.logo{gap:9px;font-size:1.12rem;line-height:.9;letter-spacing:-.05em;font-weight:bold}
-.logo b{border:1.5px solid;padding:10px 5px;font-size:1.53rem;letter-spacing:-.08em}
 .pill{display:inline-flex;justify-content:center;padding:15px 23px;line-height:1.2;border-radius:50px;border:1px solid #bdd1c47a;transition:color .2s,background .25s}
 .pill:hover{background:#ffffff14;color:white}
 .primary{padding:19px 27px;background:#edd3a4;color:#10241c;font-weight:500;font-size:1.07rem;border-color:transparent}
@@ -68,8 +66,6 @@ section{padding:clamp(60px,8vh,115px) 51% clamp(60px,8vh,115px) var(--pad);min-h
 #team h2{margin:20px 0 6px}
 #team article p{margin-top:13px}
 #team small{display:block;margin-top:12px}
-figure{margin:0;padding-top:36px;border-top:1px solid var(--hair)}
-blockquote{font:italic clamp(1.5rem,2vw,2.8rem)/1.18 Georgia,serif;letter-spacing:-.028em;margin-bottom:17px}
 #team .pill{align-self:flex-start}
 footer{padding-right:calc(var(--pad) + 58px);border-top:1px solid var(--hair);flex-wrap:wrap;background:#28533fe8}
 #pause{position:fixed;bottom:24px;right:var(--pad);z-index:4;border-radius:100%;width:42px;height:42px;border:1px solid var(--hair);text-align:center;color:#f3f6e8;background:#28533fb0}
@@ -80,8 +76,6 @@ footer{padding-right:calc(var(--pad) + 58px);border-top:1px solid var(--hair);fl
  :root{--cap:min(22svh,185px);--pad:6vw}
  header{padding-block:18px}
  nav>a:not(.pill){display:none}
- .logo{font-size:.96rem;gap:6px}
- .logo b{font-size:1.28rem;padding:9px 4px}
  nav .pill{font-size:.9rem;padding:12px 15px}
  #hero{align-items:flex-start;min-height:100svh}
  #intro{margin:108px var(--pad) calc(min(82vw,348px) + 80px);width:auto}
@@ -161,7 +155,7 @@ body.scheduling #field>canvas{mask-image:none;opacity:1!important}
  #cal iframe{height:820px}
  body.scheduling #field>canvas{mask-image:none;opacity:1!important}
 }
-@media(max-width:360px){header{padding-inline:4vw}nav .book{font-size:.82rem}.logo b{font-size:1.12rem}}
+@media(max-width:360px){header{padding-inline:4vw}nav .book{font-size:.82rem}}
 
 @media(max-width:800px),(max-height:560px){
  #bookCopy small{padding-left:72px;min-height:58px;display:flex;align-items:center;max-width:calc(100% - 80px)}
@@ -259,20 +253,14 @@ footer{background:transparent}
 .bridge .status{display:grid;place-items:center}
 .bridge .status span{grid-area:1/1;margin:0;max-width:100%}
 .bridge .status span:last-child{color:#b8eed2;opacity:0}
-#team article{display:grid;grid-template-columns:clamp(102px,11.5vw,202px) minmax(0,1fr);align-items:center;gap:clamp(20px,2vw,42px)}
-#team .headshot{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:48% 48% 12px 12px;box-shadow:0 0 0 1px #d4bf8959}
 #team h3{font-size:clamp(1.8rem,2.7vw,3.8rem)}
 #team article p{font-size:clamp(1rem,1.12vw,1.35rem)}
 #team article small{margin-top:8px}
-@media(max-width:1050px){#team article{grid-template-columns:96px 1fr;gap:16px}#team article div{display:contents}#team article .headshot{grid-row:1 / 3}#team article h3{align-self:end}#team article small{margin:0;align-self:start}#team article p{grid-column:1 / -1;margin:0}}
-@media(max-width:800px){#team article{grid-template-columns:clamp(82px,25vw,130px) 1fr;gap:10px 20px}}
 
 :root{--ink:#28533f;--quiet:#e1ebdf;--gold:#ffda97;--hair:#c5dcc35c}
 #field{background-color:#28533f}
 #field>canvas{opacity:var(--art,1)}
 .exchange .badge{background:var(--ink)}
-.logo{font:700 16px/1.05 Arial;letter-spacing:-.7px;gap:7.7px}
-.logo b{font:700 26.875px/1 Arial;width:43px;height:52px;display:grid;place-items:center;letter-spacing:-.066667em;padding:0;border:1.8px solid}
 #intro{width:45vw}
 h1{font-size:min(5.45vw,10.6svh);line-height:1.01;letter-spacing:-.067em;text-wrap:initial}
 #intro>p{max-width:39ch}
@@ -299,24 +287,23 @@ footer{padding-bottom:90px}
  .proof{background:var(--ink);width:min(86vw,440px);margin:0 auto;padding:12px 0 34px;text-align:center}
  .logos{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6vw;--mark:36px}
  .logos>*,.logos>:nth-child(6){grid-column:auto}
- .logo{font-size:14px;gap:6px}.logo b{width:35px;height:42px;font-size:22px}
  #pause{right:10px;bottom:13px;width:36px;height:36px}
  nav .book{font-size:13px;min-height:42px;padding:6px 12px;gap:6px}
  nav .dial{width:26px;height:26px}
 }
-#team{scroll-margin-top:0;isolation:isolate;padding-inline:var(--pad);background:#f5f1e6;color:#19271e;--gold:#835118;--quiet:#395748;--hair:#28533f47;padding-bottom:95px}
+.logo img{display:block;width:clamp(116px,10vw,158px);height:auto}
+@media(max-width:800px){.logo img{width:clamp(94px,28vw,116px)}header{gap:10px}}
+#team article{border-top:1px solid var(--hair);padding-top:24px}
+#team{min-height:auto;scroll-margin-top:0;isolation:isolate;padding-inline:var(--pad);background:#f5f1e6;color:#19271e;--gold:#835118;--quiet:#395748;--hair:#28533f47;padding-bottom:95px}
 #team h2{max-width:100%}
 #closing .book{color:#fff8e8;background:#153c2c}
 @media(min-width:801px){
 #team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:44px 4vw}
 #team>:not(article){grid-column:1/-1;justify-self:start}
-#team figure{width:100%}
-#team article{grid-template-columns:clamp(96px,9vw,144px) 1fr;grid-template-rows:auto auto 1fr;gap:10px 22px}
-#team article div{display:contents}
-#team article .headshot{grid-row:1/3}
+
 #team article h3{align-self:end}
 #team article small{align-self:start}
-#team article p{grid-column:1/-1;align-self:start;max-width:50ch;font-size:clamp(1.05rem,1.45vw,1.48rem)}
+#team article p{max-width:50ch;font-size:clamp(1.05rem,1.45vw,1.48rem)}
 }
 .cvx{display:grid;justify-items:center;line-height:1;font:bold clamp(10px,1vw,17px)/1 Arial;letter-spacing:-.06em;isolation:auto}
 
@@ -334,7 +321,7 @@ footer{background:var(--ink)}
 <canvas id="aura" width="360" height="360" aria-hidden="true"></canvas>
 <div id="meter" aria-hidden="true"></div>
 <header>
- <a class="logo" href="#hero"><b>Ge</b>growth<br>element</a>
+ <a class="logo" href="#hero"><img src="assets/ge-lockup-horizontal-white.svg" width="320" height="132" alt="Growth Element"></a>
  <nav><a href="#team">Who we are</a><a class="pill book" href="https://growthelement.fillout.com/meet-with-growth-element" data-book aria-haspopup="dialog"><span class="dial" aria-hidden="true"></span>Book a 30-min call</a></nav>
 </header>
 <main>
@@ -352,15 +339,14 @@ footer{background:var(--ink)}
  <section id="team" aria-labelledby="people">
 
   <div><small>Who we are</small><h2 id="people">You work directly with <i>both of us.</i></h2></div>
-<article><img class="headshot" src="assets/etan.jpg" alt="Etan Efrati" decoding="async"><div><h3>Etan Efrati</h3><small>Commerce & demand</small><p>An operator with 10+ years of growing online businesses. He spent five years running e-commerce and digital at Magnum Bikes across DTC, owned retail, Costco and 200+ dealers. Before that, he led demand gen at Freightos (NASDAQ: CRGO) and OurCrowd ($2.6B invested) and co-founded Design for Decks.</p></div></article><article><img class="headshot" src="assets/zorba.jpg" alt="Zorba Grashin" decoding="async"><div><h3>Zorba Grashin</h3><small>Film, brand & AI</small><p>A filmmaker and creative strategist who spent four years at NAX helping new ventures tell their stories. His brand and content work includes Macy’s, 7-Eleven and White Claw. Today he helps teams turn complex ideas into pitches, films and AI tools they can use every day.</p></div></article>
-<figure><blockquote>“Etan did his research on me, my question, and then delivered value beyond my expectations.”</blockquote><figcaption>Peter Murphy Lewis</figcaption></figure>
+<article><div><h3>Etan Efrati</h3><small>Commerce & demand</small><p>An operator with 10+ years of growing online businesses. He spent five years running e-commerce and digital at Magnum Bikes across DTC, owned retail, Costco and 200+ dealers. Before that, he led demand gen at Freightos (NASDAQ: CRGO) and OurCrowd ($2.6B invested) and co-founded Design for Decks.</p></div></article><article><div><h3>Zorba Grashin</h3><small>Film, brand & AI</small><p>A filmmaker and creative strategist who spent four years at NAX helping new ventures tell their stories. His brand and content work includes Macy’s, 7-Eleven and White Claw. Today he helps teams turn complex ideas into pitches, films and AI tools they can use every day.</p></div></article>
  </section>
  <div id="closing"><h2>What’s getting in the way of <i>growth?</i></h2>
   <a class="pill primary book" href="https://growthelement.fillout.com/meet-with-growth-element" data-book aria-haspopup="dialog"><span class="dial" aria-hidden="true"></span>Book a 30-min call</a>
  </div>
 </div>
 </main>
-<footer><a class="logo" href="#hero"><b>Ge</b>growth<br>element</a><a href="/calc">Try the time calculator</a></footer>
+<footer><a class="logo" href="#hero"><img src="assets/ge-lockup-horizontal-white.svg" width="320" height="132" alt="Growth Element"></a><a href="/calc">Try the time calculator</a></footer>
 <button id="pause" aria-label="Pause motion">Ⅱ</button>
 <dialog id="booking" aria-labelledby="bookTitle">
 <button type="button" id="bookClose" autofocus>Close</button>
