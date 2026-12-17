@@ -47,7 +47,7 @@ header{position:absolute;top:0;left:0;right:0;z-index:2}
 #intro>p{max-width:34ch;font-size:clamp(1.1rem,1.38vw,1.48rem)}
 .row{gap:18px;flex-wrap:wrap;margin-top:30px}
 .row span{color:var(--quiet);font-size:.92rem}
-#pin{position:absolute;left:72.4%;top:50%;width:min(40vw,64vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
+#pin{position:absolute;left:74.4%;top:53.5%;width:min(40vw,64vh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%}
 #chapters{position:relative}
 section{padding:clamp(60px,8vh,115px) 51% clamp(60px,8vh,115px) var(--pad);min-height:100svh;display:flex;justify-content:center;flex-direction:column;scroll-margin-top:0}
 #panel{width:100%;overflow-anchor:none}
@@ -182,7 +182,7 @@ body.scheduling #field>canvas{mask-image:none;opacity:1!important}
 #panel .edit{font-size:.94rem;margin-top:14px;line-height:1.5;color:var(--quiet)}
 #panel .edit:hover{color:var(--gold)}
 @media(max-width:800px){
- #work{padding-block:26px 44px;justify-content:flex-start}
+ #work{padding-block:26px 44px;justify-content:flex-start;min-height:calc(85svh - var(--cap))}
  #panel .result h2{font-size:clamp(2.12rem,9.65vw,3.7rem);margin:14px 0;letter-spacing:-.052em}
  .result .outcome{font-size:1.06rem}
  #panel .row{gap:12px 17px}
@@ -289,6 +289,7 @@ h1{font-size:min(5.45vw,10.6svh);line-height:1.01;letter-spacing:-.067em;text-wr
  #intro{margin-block:clamp(102px,12svh,165px) 24px}
  #work{justify-content:flex-start;padding-top:clamp(48px,7svh,72px)}
  #panel{position:sticky;top:clamp(48px,10svh,96px)}
+ #intro>p{width:min(41vw,39ch)}
  #intro h1{margin:0 0 22px;font-size:min(5.45vw,9.7svh)}
 }
 footer{padding-bottom:90px}
@@ -303,7 +304,7 @@ footer{padding-bottom:90px}
  nav .book{font-size:13px;min-height:42px;padding:6px 12px;gap:6px}
  nav .dial{width:26px;height:26px}
 }
-#team{isolation:isolate;padding-inline:var(--pad);background:#f5f1e6;color:#19271e;--gold:#835118;--quiet:#395748;--hair:#28533f47;padding-bottom:95px}
+#team{scroll-margin-top:0;isolation:isolate;padding-inline:var(--pad);background:#f5f1e6;color:#19271e;--gold:#835118;--quiet:#395748;--hair:#28533f47;padding-bottom:95px}
 #team h2{max-width:100%}
 #closing .book{color:#fff8e8;background:#153c2c}
 @media(min-width:801px){
@@ -856,10 +857,10 @@ function layout(){
  document.body.style.setProperty('--art',1-exit)
  let fraction=clamp(scrollY/max(height-cap,1))
  goal=smooth((fraction-.08)/.84)
- let base=mob?min(w*.412,174):min(w*.222,h*.36)
+ let base=mob?min(w*.412,174):min(w*.205,h*.325)
  pageR=mix(base,mob?cap*.405:min(w*.19,h*.32),smooth(fraction))
- pageX=w*(mob?.5:mix(.724,.743,goal))
- pageY=mob?max(cap*.5,start-base-46+(base-pageR)*.63):mix(min(height*.5,h*.54),h*.5,goal)
+ pageX=w*(mob?.5:mix(.744,.743,goal))
+ pageY=mob?max(cap*.5,start-base-46+(base-pageR)*.63):mix(min(height*.535,h*.54),h*.5,goal)
  // Release the sculpture with the end of the questions, before the cream section arrives.
  if(!mob)pageY-=max(0,h-teamTop)
  if(mob){
